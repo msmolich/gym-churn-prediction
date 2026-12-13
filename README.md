@@ -11,8 +11,21 @@ End-to-end supervised machine learning project predicting gym membership cancell
   - `spend_per_month`: normalized monthly ancillary spending
   - `contract_remaining_ratio`: fraction of contract remaining
   - `is_new_member`: early-tenure risk flag (`Lifetime <= 2` months)
-- **Multi-model benchmarking (`src/train.py`):** Compares **Logistic Regression**, **Decision Tree**, **Random Forest**, and **XGBoost** inside `scikit-learn` `Pipeline`s using 5-fold `StratifiedKFold` cross-validation.
+- **Multi-model benchmarking (`src/train.py`):** Compares **Logistic Regression**, **Decision Tree**, **Random Forest**, and **HistGradientBoosting / XGBoost** inside `scikit-learn` `Pipeline`s using 5-fold `StratifiedKFold` cross-validation.
 - **Interactive Streamlit demo (`app.py`)** + **automated unit tests (`tests/test_features.py`)**.
+
+## Model Benchmark Results (800-Member Stratified Holdout Set)
+
+| Model | 5-Fold CV ROC-AUC | Test ROC-AUC | Test PR-AUC | F1 Score | Precision | Recall | Accuracy |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **HistGradientBoosting** | **0.9890** | **0.9906** | **0.9797** | 0.9227 | 0.9455 | 0.9009 | 0.9600 |
+| **Random Forest** | 0.9868 | 0.9866 | 0.9734 | **0.9272** | **0.9550** | 0.9009 | **0.9625** |
+| Logistic Regression | 0.9751 | 0.9774 | 0.9519 | 0.8686 | 0.8228 | **0.9198** | 0.9263 |
+| Decision Tree (Tuned) | 0.9684 | 0.9583 | 0.9289 | 0.8597 | 0.8143 | 0.9104 | 0.9213 |
+
+> Adding the 5 behavioral features (led by attendance drop-off `freq_drop`) and switching from an untuned Decision Tree baseline (`87.9%` accuracy, `0.776` F1) to tuned ensemble models boosted test F1 by **+15.1 points** and ROC-AUC to **0.991**.
+
+![Holdout ROC Curves Across Tuned Models](docs/roc_curves.png)
 
 ## Quickstart
 
