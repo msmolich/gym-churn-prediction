@@ -23,8 +23,8 @@ python -m src.train --data path/to/gym_churn_us.csv --out artifacts
 streamlit run app.py
 ```
 
-### 2. Google Colab
-Upload `notebooks/gym_churn_upgraded.ipynb` to Google Colab, mount Google Drive where `Copy of gym_churn_us.csv` is stored, and click **Runtime → Run all**.
+### 2. Google Colab (Zero Setup)
+Open `notebooks/gym_churn_upgraded.ipynb` directly in Google Colab (**File → Open notebook → GitHub → `msmolich/gym-churn-prediction`**) and click **Runtime → Run all**. The notebook automatically loads `gym_churn_us.csv` from public mirrors (or a local copy if present) with no Google Drive mount required.
 
 ### 3. Run Unit Tests
 ```bash
